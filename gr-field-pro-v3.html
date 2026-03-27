@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GR Field Pro</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@400;500;600&display=swap');
+:root {
+  --red:#C8102E; --red-dark:#a00d24; --red-dim:rgba(200,16,46,0.12);
+  --blue:#1B9CD8; --blue-dark:#1480b4; --blue-dim:rgba(27,156,216,0.12);
+  --dark:#1C2533; --darker:#131a24; --darkest:#0d1219;
+  --surface:#232e3e; --surface2:#2a3649; --surface3:#303f55;
+  --border:rgba(255,255,255,0.07); --border2:rgba(255,255,255,0.13);
+  --text:#e8edf3; --muted:#7a8a9a; --muted2:#5a6a7a;
+  --green:#22c55e; --green-dim:rgba(34,197,94,0.12);
+  --warn:#f59e0b; --warn-dim:rgba(245,158,11,0.12);
+  --purple:#a855f7; --purple-dim:rgba(168,85,247,0.12);
+  --font-d:'Barlow Condensed',sans-serif; --font-b:'Barlow',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--darkest);background-image:repeating-linear-gradient(0deg,transparent,transparent 39px,rgba(255,255,255,0.016) 39px,rgba(255,255,255,0.016) 40px),repeating-linear-gradient(90deg,transparent,transparent 39px,rgba(255,255,255,0.016) 39px,rgba(255,255,255,0.016) 40px);color:var(--text);font-family:var(--font-b);min-height:100dvh;padding-bottom:60px}
+
+/* HEADER */
+header{background:var(--dark);border-bottom:3px solid var(--red);padding:0 16px;height:56px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:200}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-mark{width:34px;height:34px;background:var(--red);display:flex;align-items:center;justify-content:center;font-family:var(--font-d);font-weight:900;font-size:15px;color:white;clip-path:polygon(0 0,90% 0,100% 100%,10% 100%)}
+.logo-txt{font-family:var(--font-d);font-weight:800;font-size:19px;line-height:1}
+.logo-txt span{color:var(--blue)}
+.logo-sub{font-size:9px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-top:1px}
+.ver{font-size:10px;color:var(--muted2);font-family:var(--font-d);letter-spacing:1px}
+
+/* TAB BAR */
+.tab-bar{background:var(--darker);border-bottom:1px solid var(--border);display:flex;overflow-x:auto;position:sticky;top:56px;z-index:190;scrollbar-width:none}
+.tab-bar::-webkit-scrollbar{display:none}
+.tab{flex-shrink:0;padding:0 14px;height:46px;display:flex;align-items:center;gap:6px;font-family:var(--font-d);font-size:12px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;transition:all 0.15s;white-space:nowrap}
+.tab:hover{color:var(--text)}
+.tab.active{color:white;border-bottom-color:var(--red)}
+.tab-icon{font-size:14px}
+
+/* PANELS */
+.panel{display:none;max-width:700px;margin:0 auto;padding:22px 16px}
+.panel.active{display:block}
+
+/* CARDS */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:18px;margin-bottom:14px;animation:fadeUp 0.3s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.card-hd{display:flex;align-items:center;gap:9px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.card-num{width:26px;height:26px;background:var(--red);border-radius:4px;display:flex;align-items:center;justify-content:center;font-family:var(--font-d);font-weight:800;font-size:14px;flex-shrink:0}
+.card-title{font-family:var(--font-d);font-size:16px;font-weight:700}
+.card-title small{color:var(--muted);font-size:12px;font-weight:400;margin-left:6px}
+
+/* FORMS */
+.fg{display:flex;flex-direction:column;gap:4px}
+.fg label{font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted)}
+input[type=text],input[type=number],select,textarea{background:var(--darker);border:1px solid var(--border2);border-radius:6px;color:var(--text);font-family:var(--font-b);font-size:14px;padding:9px 12px;width:100%;outline:none;transition:border-color 0.15s;-webkit-appearance:none}
+input:focus,select:focus,textarea:focus{border-color:var(--blue)}
+textarea{resize:vertical;min-height:72px}
+select option{background:var(--darker)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px}
+.full{grid-column:1/-1}
+
+/* BUTTONS */
+.btn-primary{background:var(--red);border:none;border-radius:6px;color:white;font-family:var(--font-d);font-weight:800;font-size:16px;letter-spacing:1px;text-transform:uppercase;padding:13px 20px;cursor:pointer;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;transition:background 0.15s,transform 0.1s}
+.btn-primary:hover{background:var(--red-dark)}
+.btn-primary:active{transform:scale(0.99)}
+.btn-primary:disabled{background:var(--surface2);cursor:not-allowed}
+.btn-blue{background:var(--blue);border:none;border-radius:6px;color:white;font-family:var(--font-d);font-weight:700;font-size:14px;letter-spacing:0.5px;padding:9px 16px;cursor:pointer;display:flex;align-items:center;gap:6px;transition:background 0.15s;white-space:nowrap}
+.btn-blue:hover{background:var(--blue-dark)}
+.btn-blue:disabled{background:var(--surface2);cursor:not-allowed}
+.btn-ghost{background:transparent;border:1px solid var(--border2);border-radius:6px;color:var(--muted);font-family:var(--font-d);font-size:13px;font-weight:600;letter-spacing:0.5px;padding:9px 16px;cursor:pointer;transition:all 0.15s;width:100%;margin-top:10px}
+.btn-ghost:hover{border-color:var(--red);color:var(--red)}
+.btn-toggle{background:var(--surface2);border:1px solid var(--border2);border-radius:6px;color:var(--muted);font-family:var(--font-d);font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:7px 14px;cursor:pointer;transition:all 0.15s}
+.btn-toggle.on{background:var(--green);border-color:var(--green);color:white}
+
+/* SPINNER */
+.spin{width:15px;height:15px;border:2px solid rgba(255,255,255,0.3);border-top-color:white;border-radius:50%;animation:spin 0.65s linear infinite;display:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* BANNERS */
+.banner{border-radius:6px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:12px}
+.banner.green{background:var(--green-dim);border:1px solid rgba(34,197,94,0.25);border-left:3px solid var(--green)}
+.banner.warn{background:var(--warn-dim);border:1px solid rgba(245,158,11,0.25);border-left:3px solid var(--warn)}
+.banner.blue{background:var(--blue-dim);border:1px solid rgba(27,156,216,0.25);border-left:3px solid var(--blue)}
+.banner.red{background:var(--red-dim);border:1px solid rgba(200,16,46,0.25);border-left:3px solid var(--red)}
+.banner-props{display:flex;gap:16px;flex-wrap:wrap}
+.bp strong{font-family:var(--font-d);font-size:18px;font-weight:800;color:white;display:block}
+.bp span{font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+.use-btn{background:var(--green);border:none;border-radius:4px;color:white;font-family:var(--font-d);font-weight:700;font-size:12px;letter-spacing:0.5px;padding:6px 14px;cursor:pointer;transition:opacity 0.15s}
+.use-btn:hover{opacity:0.85}
+
+/* NOTES */
+.note{font-size:13px;color:var(--muted);padding:8px 12px;background:var(--darker);border:1px solid var(--border);border-left:3px solid var(--border);border-radius:4px;line-height:1.55;margin-bottom:6px}
+.note.flag{border-left-color:var(--warn)}
+.note.good{border-left-color:var(--green)}
+.note.info{border-left-color:var(--blue)}
+.note.red{border-left-color:var(--red)}
+.note.purple{border-left-color:var(--purple)}
+
+/* DIVIDER */
+.divider{display:flex;align-items:center;gap:10px;margin:14px 0;color:var(--muted);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* SLIDER */
+.slider-row{display:flex;align-items:center;gap:10px}
+input[type=range]{flex:1;-webkit-appearance:none;height:4px;background:var(--surface2);border-radius:2px;border:none;padding:0;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;background:var(--red);border-radius:50%;cursor:pointer}
+.slider-val{font-family:var(--font-d);font-size:20px;font-weight:800;color:white;min-width:30px;text-align:right}
+
+/* BTU DISPLAY */
+.btu-hero{text-align:center;padding:22px 16px;background:var(--darker);border:1px solid var(--border);border-radius:8px;margin-bottom:14px;position:relative;overflow:hidden}
+.btu-hero::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--red),var(--blue))}
+.btu-lbl{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.btu-num{font-family:var(--font-d);font-size:clamp(32px,9vw,50px);font-weight:900;line-height:1;color:white;letter-spacing:-1px}
+.btu-num span{color:var(--red)}
+.btu-unit{font-size:13px;color:var(--muted);margin-top:4px}
+
+/* EQUIP CARDS */
+.equip-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.ec{background:var(--darker);border:1px solid var(--border);border-radius:6px;padding:14px}
+.ec-lbl{font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);margin-bottom:7px;display:flex;align-items:center;gap:6px}
+.ec-size{font-family:var(--font-d);font-size:28px;font-weight:900;color:white;line-height:1}
+.ec-size small{font-size:14px;color:var(--muted);font-weight:400}
+.ec-alt{font-size:11px;color:var(--blue);margin-top:3px}
+
+/* CONFIDENCE */
+.conf-wrap{background:var(--darker);border:1px solid var(--border);border-radius:6px;padding:13px;margin-bottom:14px}
+.conf-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px}
+.conf-lbl{font-size:11px;color:var(--muted);letter-spacing:0.5px}
+.conf-pct{font-family:var(--font-d);font-size:20px;font-weight:800}
+.conf-bar{height:5px;background:var(--surface2);border-radius:3px;overflow:hidden}
+.conf-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--red),var(--blue));transition:width 1s ease;width:0}
+
+/* NAMEPLATE */
+.upload-zone{border:2px dashed var(--border2);border-radius:8px;padding:32px 20px;text-align:center;cursor:pointer;transition:all 0.2s;position:relative;background:var(--darker)}
+.upload-zone:hover,.upload-zone.drag{border-color:var(--blue);background:var(--blue-dim)}
+.upload-zone input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.upload-icon{font-size:36px;margin-bottom:10px}
+.upload-txt{font-family:var(--font-d);font-size:16px;font-weight:700;margin-bottom:4px}
+.upload-sub{font-size:12px;color:var(--muted)}
+#previewImg{width:100%;border-radius:6px;margin-top:12px;border:1px solid var(--border);display:none;max-height:260px;object-fit:contain}
+.np-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.np-field{background:var(--darker);border:1px solid var(--border);border-radius:6px;padding:12px}
+.np-key{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.np-val{font-family:var(--font-d);font-size:18px;font-weight:800;color:white}
+.np-val.highlight{color:var(--blue)}
+.np-val.warn{color:var(--warn)}
+.np-val.red{color:var(--red)}
+
+/* GBB */
+.gbb-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+@media(max-width:600px){.gbb-grid{grid-template-columns:1fr 1fr}}
+.gbb-card{background:var(--darker);border:2px solid var(--border);border-radius:8px;padding:14px;cursor:pointer;transition:all 0.2s;position:relative}
+.gbb-card:hover{border-color:var(--border2);transform:translateY(-2px)}
+.gbb-card.selected{border-color:var(--blue);background:var(--blue-dim)}
+.gbb-card.best{border-color:rgba(200,16,46,0.4)}
+.gbb-badge{position:absolute;top:-1px;right:-1px;background:var(--red);color:white;font-family:var(--font-d);font-size:9px;font-weight:800;letter-spacing:1px;padding:2px 8px;border-radius:0 6px 0 6px}
+.gbb-tier{font-family:var(--font-d);font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.gbb-name{font-family:var(--font-d);font-size:14px;font-weight:800;line-height:1.2;margin-bottom:5px}
+.gbb-spec{font-size:11px;color:var(--blue);margin-bottom:4px}
+.gbb-price-full{font-family:var(--font-d);font-size:20px;font-weight:900;color:white}
+.gbb-price-dpd{font-family:var(--font-d);font-size:24px;font-weight:900;color:var(--green)}
+.gbb-price-dpd small{font-size:12px;color:var(--muted);font-weight:400}
+.gbb-price-sub{font-size:11px;color:var(--muted);margin-top:1px}
+.gbb-rebate{font-size:10px;color:var(--warn);margin-top:3px}
+.gbb-pillars{display:flex;flex-wrap:wrap;gap:3px;margin-top:6px}
+.pillar-tag{font-size:9px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;padding:2px 6px;border-radius:3px;background:var(--surface2);color:var(--muted)}
+.pillar-tag.comfort{background:rgba(27,156,216,0.2);color:var(--blue)}
+.pillar-tag.safety{background:rgba(200,16,46,0.2);color:#e87a8a}
+.pillar-tag.health{background:rgba(34,197,94,0.2);color:var(--green)}
+.pillar-tag.efficiency{background:rgba(245,158,11,0.2);color:var(--warn)}
+
+/* DPD TOGGLE BAR */
+.dpd-bar{display:flex;align-items:center;justify-content:space-between;background:var(--darker);border:1px solid var(--border);border-radius:6px;padding:10px 14px;margin-bottom:12px}
+.dpd-label{font-family:var(--font-d);font-size:13px;font-weight:700;letter-spacing:0.5px;color:var(--muted)}
+.dpd-toggle{display:flex;gap:6px}
+
+/* REBATES */
+.rebate-card{background:var(--darker);border:1px solid var(--border);border-radius:6px;padding:14px;margin-bottom:10px}
+.rebate-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px}
+.rebate-name{font-family:var(--font-d);font-size:15px;font-weight:700}
+.rebate-amount{font-family:var(--font-d);font-size:22px;font-weight:900;color:var(--green)}
+.rebate-provider{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.rebate-detail{font-size:12px;color:var(--muted);line-height:1.55}
+.rebate-req{font-size:11px;color:var(--blue);margin-top:4px}
+.rebate-total{background:var(--green-dim);border:1px solid rgba(34,197,94,0.25);border-radius:6px;padding:14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.rt-amt{font-family:var(--font-d);font-size:28px;font-weight:900;color:var(--green)}
+.rt-note{font-size:11px;color:var(--muted);max-width:180px;text-align:right}
+
+/* AGE/EFF */
+.life-bar-track{height:10px;background:var(--surface2);border-radius:5px;overflow:hidden;margin-top:5px}
+.life-bar-fill{height:100%;border-radius:5px;transition:width 1s ease}
+.life-bar-fill.green{background:var(--green)}
+.life-bar-fill.warn{background:var(--warn)}
+.life-bar-fill.red{background:var(--red)}
+.savings-hero{text-align:center;padding:18px;background:var(--green-dim);border:1px solid rgba(34,197,94,0.2);border-radius:8px;margin-bottom:14px}
+.savings-amt{font-family:var(--font-d);font-size:44px;font-weight:900;color:var(--green);line-height:1}
+.savings-lbl{font-size:10px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-top:4px}
+
+/* ROLEPLAY */
+.rp-mode-select{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.rp-mode-btn{background:var(--darker);border:2px solid var(--border);border-radius:8px;padding:16px;cursor:pointer;text-align:center;transition:all 0.2s}
+.rp-mode-btn:hover{border-color:var(--border2)}
+.rp-mode-btn.active{border-color:var(--blue);background:var(--blue-dim)}
+.rp-mode-icon{font-size:28px;margin-bottom:6px}
+.rp-mode-title{font-family:var(--font-d);font-size:15px;font-weight:800;margin-bottom:3px}
+.rp-mode-sub{font-size:11px;color:var(--muted);line-height:1.4}
+
+.rp-chat{background:var(--darker);border:1px solid var(--border);border-radius:8px;min-height:300px;max-height:480px;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:12px;margin-bottom:12px}
+.rp-msg{display:flex;gap:8px;animation:fadeUp 0.2s ease}
+.rp-msg.user{flex-direction:row-reverse}
+.rp-avatar{width:30px;height:30px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-family:var(--font-d);font-weight:800;font-size:12px;flex-shrink:0;margin-top:2px}
+.rp-avatar.ai{background:var(--purple);color:white}
+.rp-avatar.user{background:var(--blue);color:white}
+.rp-bubble{max-width:80%;padding:10px 13px;border-radius:6px;font-size:13px;line-height:1.6}
+.rp-bubble.ai{background:var(--surface2);border:1px solid var(--border);border-left:3px solid var(--purple)}
+.rp-bubble.user{background:var(--blue-dark);border:1px solid rgba(27,156,216,0.3);border-radius:6px 0 6px 6px}
+.rp-bubble.coach{background:var(--surface2);border-left:3px solid var(--green);font-style:italic;color:var(--muted)}
+.rp-score{display:inline-block;padding:2px 8px;border-radius:3px;font-family:var(--font-d);font-size:11px;font-weight:700;letter-spacing:0.5px;margin-top:4px}
+.rp-score.great{background:var(--green-dim);color:var(--green);border:1px solid rgba(34,197,94,0.3)}
+.rp-score.ok{background:var(--warn-dim);color:var(--warn);border:1px solid rgba(245,158,11,0.3)}
+.rp-score.miss{background:var(--red-dim);color:var(--red);border:1px solid rgba(200,16,46,0.3)}
+.rp-input-row{display:flex;gap:8px}
+.rp-input-row textarea{flex:1;min-height:44px;max-height:100px;padding:10px 12px}
+.rp-send{background:var(--purple);border:none;border-radius:6px;color:white;width:44px;flex-shrink:0;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:opacity 0.15s}
+.rp-send:hover{opacity:0.85}
+.rp-send:disabled{background:var(--surface2);cursor:not-allowed}
+
+/* AI COACH CHAT */
+.coach-chat{background:var(--darker);border:1px solid var(--border);border-radius:8px;min-height:340px;max-height:520px;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:12px;margin-bottom:12px;scrollbar-width:thin;scrollbar-color:var(--surface2) transparent}
+.chat-msg{display:flex;gap:9px;animation:fadeUp 0.22s ease}
+.chat-msg.user{flex-direction:row-reverse}
+.chat-av{width:30px;height:30px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-family:var(--font-d);font-weight:800;font-size:12px;flex-shrink:0;margin-top:2px}
+.chat-av.ai{background:var(--red);color:white;clip-path:polygon(0 0,88% 0,100% 100%,12% 100%)}
+.chat-av.user{background:var(--blue);color:white}
+.chat-bubble{max-width:80%;padding:10px 13px;border-radius:6px;font-size:13px;line-height:1.6}
+.chat-bubble.ai{background:var(--surface2);border:1px solid var(--border);border-left:3px solid var(--red)}
+.chat-bubble.user{background:var(--blue-dark);border:1px solid rgba(27,156,216,0.3);border-radius:6px 0 6px 6px}
+.chat-bubble strong{color:white}
+.chat-bubble em{color:var(--blue);font-style:normal;font-weight:600}
+.typing-dots{display:flex;gap:4px;align-items:center;padding:4px 0}
+.typing-dots span{width:6px;height:6px;background:var(--muted);border-radius:50%;animation:typing 1.2s infinite}
+.typing-dots span:nth-child(2){animation-delay:0.2s}
+.typing-dots span:nth-child(3){animation-delay:0.4s}
+@keyframes typing{0%,60%,100%{transform:translateY(0);opacity:0.4}30%{transform:translateY(-4px);opacity:1}}
+.chat-input-row{display:flex;gap:8px}
+.chat-input-row textarea{flex:1;min-height:44px;max-height:110px;padding:10px 12px}
+.chat-send{background:var(--red);border:none;border-radius:6px;color:white;width:44px;flex-shrink:0;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background 0.15s}
+.chat-send:hover{background:var(--red-dark)}
+.chat-send:disabled{background:var(--surface2);cursor:not-allowed}
+.coach-qp{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.coach-qp button{background:var(--surface);border:1px solid var(--border);color:var(--text);font-family:var(--font-b);font-size:12px;padding:5px 10px;border-radius:4px;cursor:pointer;transition:all 0.15s}
+.coach-qp button:hover{border-color:var(--blue);color:var(--blue)}
+
+/* PILLARS LEGEND */
+.pillars-legend{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.pillar-card{background:var(--darker);border:1px solid var(--border);border-radius:6px;padding:10px;text-align:center}
+.pillar-emoji{font-size:20px;margin-bottom:4px}
+.pillar-name{font-family:var(--font-d);font-size:12px;font-weight:800;letter-spacing:0.5px;text-transform:uppercase}
+
+/* PANEL HEADER */
+.panel-hd{margin-bottom:20px}
+.panel-label{font-family:var(--font-d);font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--red);margin-bottom:4px;display:flex;align-items:center;gap:7px}
+.panel-label::before{content:'';display:inline-block;width:16px;height:2px;background:var(--red)}
+.panel-h1{font-family:var(--font-d);font-size:clamp(26px,6vw,38px);font-weight:900;line-height:0.95;text-transform:uppercase;margin-bottom:8px}
+.panel-h1 em{color:var(--red);font-style:normal}
+.panel-p{font-size:13px;color:var(--muted);line-height:1.6}
+.disclaimer{font-size:11px;color:var(--muted2);text-align:center;padding:10px;border:1px solid var(--border);border-radius:5px;line-height:1.6;margin-top:12px}
+
+@media(max-width:480px){.grid2,.grid3{grid-template-columns:1fr}.equip-grid{grid-template-columns:1fr 1fr}.np-grid{grid-template-columns:1fr 1fr}.pillars-legend{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-mark">GR</div>
+    <div>
+      <div class="logo-txt">FIELD <span>PRO</span></div>
+      <div class="logo-sub">Genz-Ryan · Know It. Live It.</div>
+    </div>
+  </div>
+  <div class="ver">v3.0</div>
+</header>
+
+<div class="tab-bar">
+  <div class="tab active" onclick="showTab('nameplate')"><span class="tab-icon">📷</span>Nameplate</div>
+  <div class="tab" onclick="showTab('heatload')"><span class="tab-icon">🌡️</span>Heat Load</div>
+  <div class="tab" onclick="showTab('gbb')"><span class="tab-icon">⚡</span>G/B/B</div>
+  <div class="tab" onclick="showTab('rebates')"><span class="tab-icon">💰</span>Rebates</div>
+  <div class="tab" onclick="showTab('ageeff')"><span class="tab-icon">📊</span>Age & Savings</div>
+  <div class="tab" onclick="showTab('roleplay')"><span class="tab-icon">🎭</span>Roleplay</div>
+  <div class="tab" onclick="showTab('coach')"><span class="tab-icon">💬</span>AI Coach</div>
+</div>
+
+<!-- ═══ TAB 1: NAMEPLATE ═══ -->
+<div id="tab-nameplate" class="panel active">
+  <div class="panel-hd">
+    <div class="panel-label">AI Nameplate Reader</div>
+    <div class="panel-h1">Snap It.<br><em>Know It.</em></div>
+    <div class="panel-p">Photo any equipment nameplate — AI reads model, serial, BTU, tonnage, age, efficiency, and refrigerant type instantly.</div>
+  </div>
+  <div class="card">
+    <div class="card-hd"><div class="card-num">1</div><div class="card-title">Equipment Type</div></div>
+    <div class="grid2">
+      <div class="fg"><label>Type</label>
+        <select id="npType">
+          <option value="furnace">Gas Furnace</option>
+          <option value="ac">Central AC / Condenser</option>
+          <option value="heatpump">Heat Pump</option>
+          <option value="waterheater">Water Heater</option>
+          <option value="minisplit">Mini Split</option>
+          <option value="boiler">Boiler</option>
+          <option value="panel">Electrical Panel</option>
+        </select>
+      </div>
+      <div class="fg"><label>Customer Address (optional)</label><input type="text" id="npAddr" placeholder="For your records" /></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-hd"><div class="card-num">2</div><div class="card-title">Photo or Upload Nameplate</div></div>
+    <div class="upload-zone" id="uploadZone">
+      <input type="file" id="npFile" accept="image/*" capture="environment" onchange="handleNPUpload(event)" />
+      <div class="upload-icon">📸</div>
+      <div class="upload-txt">Tap to take photo or upload</div>
+      <div class="upload-sub">Works with camera roll or live photo</div>
+    </div>
+    <img id="previewImg" alt="Nameplate preview" />
+    <button class="btn-primary" id="npAnalyzeBtn" onclick="analyzeNameplate()" style="margin-top:12px;display:none;">
+      <span class="spin" id="npSpin"></span><span id="npBtnTxt">🔍 READ NAMEPLATE</span>
+    </button>
+  </div>
+  <div id="npResult" style="display:none;">
+    <div class="card">
+      <div class="card-hd"><div class="card-num">✓</div><div class="card-title">Equipment Data <small>AI extracted</small></div></div>
+      <div class="np-grid" id="npGrid"></div>
+      <div id="npNotes"></div>
+      <div class="divider">Send To</div>
+      <div class="grid2">
+        <button class="btn-blue" onclick="npToAgeEff()">📊 Age & Savings</button>
+        <button class="btn-blue" onclick="npToGBB()">⚡ G/B/B Builder</button>
+      </div>
+      <button class="btn-ghost" onclick="npReset()">↺ Read Another</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ TAB 2: HEAT LOAD ═══ -->
+<div id="tab-heatload" class="panel">
+  <div class="panel-hd">
+    <div class="panel-label">Heat Load Calculator</div>
+    <div class="panel-h1">Right-Size<br><em>Every Job.</em></div>
+    <div class="panel-p">Address lookup pulls real property data via Rentcast. Adjust details and get BTU range + equipment sizing.</div>
+  </div>
+  <div class="card">
+    <div class="card-hd"><div class="card-num">1</div><div class="card-title">Address Lookup <small>Auto-fill from property records</small></div></div>
+    <div style="display:flex;gap:8px;">
+      <div style="flex:1;position:relative;">
+        <svg style="position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--muted);width:15px;height:15px;pointer-events:none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <input type="text" id="hlAddr" placeholder="123 Main St, Minneapolis, MN" style="padding-left:34px;" onkeydown="if(event.key==='Enter')hlLookup()" />
+      </div>
+      <button class="btn-blue" onclick="hlLookup()" id="hlLookupBtn"><span class="spin" id="hlSpin"></span><span id="hlLookupTxt">Look Up</span></button>
+    </div>
+    <div id="hlLookupResult"></div>
+  </div>
+  <div class="card">
+    <div class="card-hd"><div class="card-num">2</div><div class="card-title">Home Details <small>Edit any field</small></div></div>
+    <div class="grid2">
+      <div class="fg"><label>Square Footage</label><input type="number" id="hlSqft" placeholder="e.g. 2000" /></div>
+      <div class="fg"><label>Year Built</label><input type="number" id="hlYear" placeholder="e.g. 1985" /></div>
+      <div class="fg"><label>Stories</label>
+        <select id="hlStories"><option value="1">1 Story</option><option value="1.5">1.5 Stories</option><option value="2" selected>2 Stories</option><option value="3">3 Stories</option></select>
+      </div>
+      <div class="fg"><label>Basement</label>
+        <select id="hlBasement"><option value="none">No Basement</option><option value="unfinished" selected>Unfinished</option><option value="finished">Finished</option><option value="walkout">Walkout</option></select>
+      </div>
+    </div>
+    <div class="divider">Insulation & Windows</div>
+    <div class="grid2">
+      <div class="fg"><label>Insulation Quality</label>
+        <select id="hlInsul"><option value="poor">Poor — Pre-1970s</option><option value="fair">Fair — 1970s–90s</option><option value="good" selected>Good — 1990s–2010s</option><option value="excellent">Excellent — 2010s+</option></select>
+      </div>
+      <div class="fg"><label>Window Type</label>
+        <select id="hlWin"><option value="single">Single Pane</option><option value="double" selected>Double Pane</option><option value="triple">Triple Pane</option></select>
+      </div>
+    </div>
+    <div style="margin-top:12px;" class="fg"><label>Number of Windows</label>
+      <div class="slider-row" style="margin-top:6px;"><input type="range" id="hlNumWin" min="4" max="30" value="12" oninput="document.getElementById('hlWinCount').textContent=this.value" /><div class="slider-val" id="hlWinCount">12</div></div>
+    </div>
+    <div class="divider">Conditions</div>
+    <div class="grid2">
+      <div class="fg"><label>Air Sealing</label><select id="hlAir"><option value="leaky">Very Leaky</option><option value="average" selected>Average</option><option value="tight">Well Sealed</option></select></div>
+      <div class="fg"><label>Ceiling Height</label><select id="hlCeiling"><option value="8" selected>8 ft Standard</option><option value="9">9 ft</option><option value="10">10 ft</option><option value="vaulted">Vaulted</option></select></div>
+      <div class="fg"><label>Sun Exposure</label><select id="hlSun"><option value="shaded">Mostly Shaded</option><option value="average" selected>Average</option><option value="exposed">Very Sunny</option></select></div>
+      <div class="fg"><label>Occupants</label><select id="hlOcc"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4+</option></select></div>
+    </div>
+  </div>
+  <button class="btn-primary" onclick="hlCalculate()">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+    CALCULATE HEAT LOAD
+  </button>
+  <div id="hlResults" style="display:none;">
+    <div class="card" style="margin-top:14px;">
+      <div class="btu-hero">
+        <div class="btu-lbl">Estimated Heating Load</div>
+        <div class="btu-num"><span id="hlBtuLow">—</span> – <span id="hlBtuHigh">—</span></div>
+        <div class="btu-unit">BTU/hr · MN Climate Zone 6 · Design temp -15°F</div>
+      </div>
+      <div class="equip-grid">
+        <div class="ec"><div class="ec-lbl">🔥 Furnace</div><div class="ec-size" id="hlFurnSize">—<small> BTU</small></div><div class="ec-alt" id="hlFurnAlt"></div></div>
+        <div class="ec"><div class="ec-lbl">❄️ AC Cooling</div><div class="ec-size" id="hlAcSize">—<small> ton</small></div><div class="ec-alt" id="hlAcAlt"></div></div>
+      </div>
+      <div class="conf-wrap">
+        <div class="conf-row"><div class="conf-lbl">ESTIMATE CONFIDENCE</div><div class="conf-pct" id="hlConfPct">—</div></div>
+        <div class="conf-bar"><div class="conf-fill" id="hlConfFill"></div></div>
+      </div>
+      <div id="hlNotes"></div>
+      <div class="divider">Next Step</div>
+      <button class="btn-blue" style="width:100%;" onclick="hlToGBB()">⚡ Build G/B/B from This</button>
+      <div class="disclaimer">⚠️ Field estimate only. Always run full Manual J before finalizing equipment selection.</div>
+      <button class="btn-ghost" onclick="hlReset()">↺ New Calculation</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ TAB 3: G/B/B ═══ -->
+<div id="tab-gbb" class="panel">
+  <div class="panel-hd">
+    <div class="panel-label">Options Builder</div>
+    <div class="panel-h1">Present<br><em>Options.</em></div>
+    <div class="panel-p">Four-tier options across HVAC, plumbing, and electrical. Anchor high. Tie to the 4 pillars. Let them choose.</div>
+  </div>
+
+  <div class="pillars-legend">
+    <div class="pillar-card"><div class="pillar-emoji">🌡️</div><div class="pillar-name" style="color:var(--blue)">Comfort</div></div>
+    <div class="pillar-card"><div class="pillar-emoji">🛡️</div><div class="pillar-name" style="color:#e87a8a">Safety</div></div>
+    <div class="pillar-card"><div class="pillar-emoji">🌿</div><div class="pillar-name" style="color:var(--green)">Health</div></div>
+    <div class="pillar-card"><div class="pillar-emoji">⚡</div><div class="pillar-name" style="color:var(--warn)">Efficiency</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-hd"><div class="card-num">1</div><div class="card-title">Job Info</div></div>
+    <div class="grid2">
+      <div class="fg"><label>Service Line</label>
+        <select id="gbbService" onchange="updateGBBFields()">
+          <option value="hvac_full">HVAC — Full System (Furnace + AC)</option>
+          <option value="hvac_furnace">HVAC — Furnace Only</option>
+          <option value="hvac_ac">HVAC — AC / Condenser Only</option>
+          <option value="hvac_hp">HVAC — Heat Pump System</option>
+          <option value="plumb_wh">Plumbing — Water Heater</option>
+          <option value="plumb_drain">Plumbing — Drain / Sewer</option>
+          <option value="plumb_water">Plumbing — Water Quality / Softener</option>
+          <option value="elec_panel">Electrical — Panel Upgrade</option>
+          <option value="elec_ev">Electrical — EV Charger</option>
+          <option value="elec_wiring">Electrical — Wiring / Service</option>
+        </select>
+      </div>
+      <div class="fg"><label>Home Age</label>
+        <select id="gbbAge"><option value="old">Older (pre-1980)</option><option value="mid" selected>Mid-age (1980–2005)</option><option value="newer">Newer (2005+)</option></select>
+      </div>
+      <div class="fg" id="gbbBtuField"><label>Heating BTU (from calc)</label><input type="number" id="gbbBtu" placeholder="e.g. 80000" /></div>
+      <div class="fg" id="gbbTonsField"><label>Cooling Tons (from calc)</label><input type="number" id="gbbTons" placeholder="e.g. 3" step="0.5" /></div>
+      <div class="fg full"><label>Key Customer Concerns (ties to pillars)</label>
+        <input type="text" id="gbbConcerns" placeholder="e.g. allergies, old wiring, high bills, low water pressure..." />
+      </div>
+    </div>
+  </div>
+
+  <button class="btn-primary" onclick="buildGBB()" id="gbbBtn">
+    <span class="spin" id="gbbSpin"></span><span id="gbbBtnTxt">⚡ BUILD OPTIONS</span>
+  </button>
+
+  <div id="gbbResults" style="display:none;margin-top:14px;">
+    <div class="dpd-bar">
+      <div class="dpd-label">Price Display</div>
+      <div class="dpd-toggle">
+        <button class="btn-toggle on" id="dpdFullBtn" onclick="setPriceMode('full')">Full Price</button>
+        <button class="btn-toggle" id="dpdDpdBtn" onclick="setPriceMode('dpd')">$ Per Day</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-hd"><div class="card-num">✓</div><div class="card-title">Four Options <small>Present Best+ first — always</small></div></div>
+      <div class="gbb-grid" id="gbbGrid"></div>
+      <div id="gbbScript" class="note purple" style="display:none;"></div>
+      <div class="disclaimer">Estimated pricing — update with actual price book before presenting. Price book integration coming with next update.</div>
+      <button class="btn-ghost" onclick="gbbReset()">↺ Build New Options</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ TAB 4: REBATES ═══ -->
+<div id="tab-rebates" class="panel">
+  <div class="panel-hd">
+    <div class="panel-label">MN Rebate Finder</div>
+    <div class="panel-h1">Leave No<br><em>Money Behind.</em></div>
+    <div class="panel-p">Current Xcel Energy, CenterPoint, and federal IRA rebates. Know the number before you present — it changes the whole conversation.</div>
+  </div>
+  <div class="card">
+    <div class="card-hd"><div class="card-num">1</div><div class="card-title">Job Details</div></div>
+    <div class="grid2">
+      <div class="fg"><label>Equipment / Service</label>
+        <select id="rbEquip">
+          <option value="furnace_96">Gas Furnace ≥96% AFUE</option>
+          <option value="furnace_80">Gas Furnace 80–95% AFUE</option>
+          <option value="ac_16">Central AC ≥16 SEER2</option>
+          <option value="ac_18">Central AC ≥18 SEER2</option>
+          <option value="heatpump">Heat Pump (any)</option>
+          <option value="heatpump_high">Heat Pump ≥15 HSPF2</option>
+          <option value="wh_gas">Gas Water Heater ≥0.82 UEF</option>
+          <option value="wh_heat">Heat Pump Water Heater</option>
+          <option value="minisplit">Mini Split</option>
+          <option value="insulation">Insulation / Air Sealing</option>
+          <option value="ev_charger">EV Charger (30C Credit)</option>
+          <option value="panel">Electrical Panel</option>
+          <option value="water_quality">Water Treatment / Softener</option>
+        </select>
+      </div>
+      <div class="fg"><label>Utility Provider</label>
+        <select id="rbUtil">
+          <option value="xcel">Xcel Energy</option>
+          <option value="centerpoint">CenterPoint Energy</option>
+          <option value="both">Both (dual fuel)</option>
+          <option value="other">Other / Unknown</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn-primary" style="margin-top:12px;" onclick="lookupRebates()">
+      <span class="spin" id="rbSpin"></span><span id="rbBtnTxt">💰 FIND REBATES</span>
+    </button>
+  </div>
+  <div id="rbResults" style="display:none;"></div>
+</div>
+
+<!-- ═══ TAB 5: AGE & SAVINGS ═══ -->
+<div id="tab-ageeff" class="panel">
+  <div class="panel-hd">
+    <div class="panel-label">Age & Savings Estimator</div>
+    <div class="panel-h1">Show Them<br><em>The Math.</em></div>
+    <div class="panel-p">Enter existing equipment info. Show age, remaining life, annual savings, and a ready-to-say talk track.</div>
+  </div>
+  <div class="card">
+    <div class="card-hd"><div class="card-num">1</div><div class="card-title">Existing Equipment</div></div>
+    <div class="grid2">
+      <div class="fg"><label>Equipment Type</label>
+        <select id="aeType"><option value="furnace">Gas Furnace</option><option value="ac">Central AC</option><option value="heatpump">Heat Pump</option><option value="waterheater">Water Heater</option><option value="boiler">Boiler</option></select>
+      </div>
+      <div class="fg"><label>Install Year</label><input type="number" id="aeYear" placeholder="e.g. 2005" min="1960" max="2025" /></div>
+      <div class="fg"><label>Current Efficiency</label>
+        <select id="aeCurrEff">
+          <option value="60">~60% AFUE (pre-1990)</option>
+          <option value="70">~70% AFUE (early 90s)</option>
+          <option value="80" selected>80% AFUE (standard)</option>
+          <option value="90">90% AFUE (mid-eff)</option>
+          <option value="96">96% AFUE (high-eff)</option>
+          <option value="10seer">10 SEER (old AC)</option>
+          <option value="13seer">13 SEER (standard AC)</option>
+          <option value="16seer">16 SEER (efficient AC)</option>
+        </select>
+      </div>
+      <div class="fg"><label>New Equipment Efficiency</label>
+        <select id="aeNewEff">
+          <option value="80">80% AFUE</option>
+          <option value="96" selected>96% AFUE</option>
+          <option value="98">98% AFUE</option>
+          <option value="16seer">16 SEER2</option>
+          <option value="18seer">18 SEER2</option>
+          <option value="20seer">20 SEER2</option>
+        </select>
+      </div>
+      <div class="fg"><label>Est. Annual Energy Bill</label><input type="number" id="aeAnnualBill" placeholder="e.g. 1800" /></div>
+      <div class="fg"><label>Home Sq Footage</label><input type="number" id="aeSqft" placeholder="e.g. 2000" /></div>
+    </div>
+    <button class="btn-primary" style="margin-top:14px;" onclick="calcAgeEff()">📊 CALCULATE AGE & SAVINGS</button>
+  </div>
+  <div id="aeResults" style="display:none;">
+    <div class="card">
+      <div class="card-hd"><div class="card-num">✓</div><div class="card-title">Equipment Report</div></div>
+      <div id="aeAgeDisplay"></div>
+      <div class="divider">Annual Savings from Upgrading</div>
+      <div class="savings-hero"><div class="savings-amt" id="aeSavingsAmt">$—</div><div class="savings-lbl">Estimated Annual Savings</div></div>
+      <div id="aeNotes"></div>
+      <div class="divider">Talk Track (Miner + Voss)</div>
+      <div class="note purple" id="aeTalkTrack"></div>
+      <button class="btn-ghost" onclick="aeReset()">↺ Run Another</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ TAB 6: ROLEPLAY ═══ -->
+<div id="tab-roleplay" class="panel">
+  <div class="panel-hd">
+    <div class="panel-label">Sales Roleplay Manager</div>
+    <div class="panel-h1">Train Like<br><em>You Fight.</em></div>
+    <div class="panel-p">AI plays a real homeowner or coaches you through a scenario. Miner + Voss methodology. All three trades.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-hd"><div class="card-num">1</div><div class="card-title">Setup Roleplay</div></div>
+    <div class="rp-mode-select">
+      <div class="rp-mode-btn active" id="rpModeHO" onclick="setRPMode('homeowner')">
+        <div class="rp-mode-icon">🏠</div>
+        <div class="rp-mode-title">Homeowner Mode</div>
+        <div class="rp-mode-sub">AI plays a real customer. You practice closing them.</div>
+      </div>
+      <div class="rp-mode-btn" id="rpModeCoach" onclick="setRPMode('coach')">
+        <div class="rp-mode-icon">🎯</div>
+        <div class="rp-mode-title">Coach Mode</div>
+        <div class="rp-mode-sub">Describe a real scenario. AI coaches your response.</div>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="fg"><label>Service Line</label>
+        <select id="rpService">
+          <option value="hvac">HVAC — Furnace / AC / Heat Pump</option>
+          <option value="plumbing">Plumbing — Water Heater / Drain / Water Quality</option>
+          <option value="electrical">Electrical — Panel / EV Charger / Wiring</option>
+        </select>
+      </div>
+      <div class="fg"><label>Scenario / Difficulty</label>
+        <select id="rpScenario">
+          <option value="price_objection">Price Objection — "That's too expensive"</option>
+          <option value="spouse">Spouse Objection — "Need to talk to my spouse"</option>
+          <option value="think_about_it">Think About It — "I need some time"</option>
+          <option value="get_bids">Shopping Around — "Getting 3 bids"</option>
+          <option value="not_now">Wrong Time — "Not a good time financially"</option>
+          <option value="trust">Trust Objection — "How do I know you're not ripping me off?"</option>
+          <option value="memberships">HomePulse Membership Resistance</option>
+          <option value="diy">DIY Threat — "My brother-in-law can do it"</option>
+          <option value="open">Open Scenario — Custom situation</option>
+        </select>
+      </div>
+      <div class="fg full" id="rpCustomField" style="display:none;"><label>Describe Your Scenario</label>
+        <textarea id="rpCustom" placeholder="Describe what's happening — customer situation, what was said, where you're stuck..."></textarea>
+      </div>
+    </div>
+    <button class="btn-primary" style="margin-top:12px;" onclick="startRoleplay()" id="rpStartBtn">
+      <span class="spin" id="rpSpin"></span><span id="rpStartTxt">🎭 START ROLEPLAY</span>
+    </button>
+  </div>
+
+  <div id="rpSession" style="display:none;">
+    <div class="card">
+      <div class="card-hd">
+        <div class="card-num">🎭</div>
+        <div class="card-title" id="rpSessionTitle">Roleplay Session</div>
+      </div>
+      <div class="rp-chat" id="rpChat"></div>
+      <div class="rp-input-row">
+        <textarea id="rpInput" placeholder="Type your response as if you're talking to the customer..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendRP()}"></textarea>
+        <button class="rp-send" onclick="sendRP()" id="rpSendBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+      </div>
+      <button class="btn-ghost" onclick="endRoleplay()">⏹ End Session & Get Score</button>
+    </div>
+  </div>
+
+  <div id="rpScorecard" style="display:none;">
+    <div class="card">
+      <div class="card-hd"><div class="card-num">📋</div><div class="card-title">Session Scorecard</div></div>
+      <div id="rpScorecardContent"></div>
+      <button class="btn-ghost" onclick="rpReset()">↺ New Roleplay</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ TAB 7: AI COACH ═══ -->
+<div id="tab-coach" class="panel">
+  <div class="panel-hd">
+    <div class="panel-label">AI Sales Coach</div>
+    <div class="panel-h1">Your Coach.<br><em>In Your Pocket.</em></div>
+    <div class="panel-p">Jeremy Miner NEPQ + Chris Voss tactical empathy. Ask anything — scripts, objections, talk tracks, pillar framing.</div>
+  </div>
+  <div class="coach-qp" id="coachQP">
+    <button onclick="coachQuick('Give me a HomePulse membership opener using NEPQ questions')">HomePulse opener</button>
+    <button onclick="coachQuick('Customer says the price is too high — walk me through the full Miner + Voss response')">Price objection</button>
+    <button onclick="coachQuick('How do I use the 4 pillars to build value on an HVAC replacement?')">4 pillars framing</button>
+    <button onclick="coachQuick('Give me the dollar per day talk track for a $9,000 furnace job')">Dollar per day script</button>
+    <button onclick="coachQuick('Spouse objection — full NEPQ + Voss sequence word for word')">Spouse objection</button>
+    <button onclick="coachQuick('Customer wants 3 bids — what do I say without being pushy?')">Getting 3 bids</button>
+    <button onclick="coachQuick('Help me build value for a water heater replacement using the 4 pillars')">Plumbing pillars</button>
+    <button onclick="coachQuick('EV charger pitch using dollar per day and the 30C tax credit')">EV charger pitch</button>
+  </div>
+  <div class="coach-chat" id="coachChat">
+    <div class="chat-msg ai">
+      <div class="chat-av ai">GR</div>
+      <div class="chat-bubble ai">Hey, let's get to work. 👊<br><br>Ask me anything — objection scripts, pillar framing, dollar per day talk tracks, NEPQ question sequences, HomePulse openers, or how to handle any situation across HVAC, plumbing, or electrical.<br><br>I coach Miner + Voss. No pressure tactics. Just the right questions asked the right way.</div>
+    </div>
+  </div>
+  <div class="chat-input-row">
+    <textarea id="coachInput" placeholder="Ask anything — scripts, objections, pillars, DPD framing..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendCoach()}"></textarea>
+    <button class="chat-send" onclick="sendCoach()" id="coachSendBtn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+    </button>
+  </div>
+</div>
+
+<script>
+const RENTCAST = '31feeaad55cc4cf2ab905b4c944cfeda';
+const state = { nameplate:null, heatload:null, gbbData:null, rpMode:'homeowner', rpHistory:[], coachHistory:[] };
+let dpdMode = 'full';
+
+// ── TAB NAV ──
+function showTab(id) {
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelector(`[onclick="showTab('${id}')"]`).classList.add('active');
+  document.getElementById('tab-'+id).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ── CLAUDE API ──
+async function claude(system, messages, imageB64=null, imageType='image/jpeg') {
+  const lastMsg = messages[messages.length-1];
+  if(imageB64 && lastMsg.role==='user') {
+    const content=[{type:'image',source:{type:'base64',media_type:imageType,data:imageB64}},{type:'text',text:typeof lastMsg.content==='string'?lastMsg.content:'Analyze this.'}];
+    messages = [...messages.slice(0,-1), {role:'user',content}];
+  }
+  const r = await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,system,messages})});
+  const d = await r.json();
+  return d.content?.[0]?.text||'';
+}
+function parseJSON(t){try{return JSON.parse(t.replace(/```json|```/g,'').trim())}catch{return null}}
+
+// ── NAMEPLATE ──
+let npB64=null,npType='image/jpeg';
+document.getElementById('uploadZone').addEventListener('dragover',e=>{e.preventDefault();document.getElementById('uploadZone').classList.add('drag')});
+document.getElementById('uploadZone').addEventListener('dragleave',()=>document.getElementById('uploadZone').classList.remove('drag'));
+document.getElementById('uploadZone').addEventListener('drop',e=>{e.preventDefault();document.getElementById('uploadZone').classList.remove('drag');if(e.dataTransfer.files[0])handleNPUpload({target:{files:e.dataTransfer.files}})});
+
+function handleNPUpload(e){
+  const f=e.target.files[0]; if(!f)return;
+  npType=f.type||'image/jpeg';
+  const r=new FileReader();
+  r.onload=ev=>{npB64=ev.target.result.split(',')[1];document.getElementById('previewImg').src=ev.target.result;document.getElementById('previewImg').style.display='block';document.getElementById('npAnalyzeBtn').style.display='flex'};
+  r.readAsDataURL(f);
+}
+
+async function analyzeNameplate(){
+  if(!npB64)return;
+  const equip=document.getElementById('npType').value;
+  setBusy('npAnalyzeBtn','npSpin','npBtnTxt',true,'Reading...');
+  const sys=`You are an HVAC/plumbing/electrical equipment nameplate reader. Extract all visible data. Return ONLY valid JSON:
+{"model":string|null,"serial":string|null,"brand":string|null,"year":string|null,"btu":number|null,"tons":number|null,"afue":number|null,"seer":number|null,"hspf":number|null,"voltage":string|null,"refrigerant":string|null,"amperage":string|null,"condition_notes":string|null,"confidence":"high"|"medium"|"low"}
+Decode year from serial: Carrier/Bryant pos 3-4, Trane pos 1-2, Lennox YYWW pos 1-4, Goodman/Amana pos 3-4, York letter+digit. Always try.`;
+  try{
+    const raw=await claude(sys,[{role:'user',content:`${equip} nameplate — extract all data.`}],npB64,npType);
+    const d=parseJSON(raw);
+    if(d){state.nameplate={...d,equipType:equip};renderNP(d);}
+    else{document.getElementById('npResult').style.display='block';document.getElementById('npGrid').innerHTML='<div class="note flag" style="grid-column:1/-1">Couldn\'t read clearly — try a closer, better-lit photo.</div>';}
+  }catch(e){alert('Read failed — check connection.');}
+  setBusy('npAnalyzeBtn','npSpin','npBtnTxt',false,'🔍 READ NAMEPLATE');
+}
+
+function renderNP(d){
+  const age=d.year?2025-parseInt(d.year):null;
+  const fields=[
+    {k:'brand',l:'Brand',c:''},
+    {k:'model',l:'Model #',c:'highlight'},
+    {k:'serial',l:'Serial #',c:''},
+    {k:'year',l:'Mfg Year',c:age&&age>15?'warn':''},
+    {k:'btu',l:'BTU',c:'',f:v=>v.toLocaleString()},
+    {k:'tons',l:'Tonnage',c:''},
+    {k:'afue',l:'AFUE %',c:d.afue&&d.afue<80?'warn':''},
+    {k:'seer',l:'SEER',c:d.seer&&d.seer<13?'warn':''},
+    {k:'refrigerant',l:'Refrigerant',c:d.refrigerant&&d.refrigerant.includes('22')?'red':''},
+    {k:'voltage',l:'Voltage',c:''},
+    {k:'amperage',l:'Amperage',c:''},
+  ].filter(f=>d[f.k]!=null);
+  document.getElementById('npGrid').innerHTML=fields.map(f=>`<div class="np-field"><div class="np-key">${f.l}</div><div class="np-val ${f.c}">${f.f?f.f(d[f.k]):d[f.k]}</div></div>`).join('');
+  const notes=[];
+  if(age&&age>20)notes.push({t:'red',m:`🚨 ${age} years old — past expected lifespan. Breakdown risk is high.`});
+  else if(age&&age>15)notes.push({t:'flag',m:`⚠️ ${age} years old — in the replacement zone. Great time for the conversation.`});
+  else if(age&&age<=10)notes.push({t:'good',m:`✅ ${age} years old — relatively young.`});
+  if(d.afue&&d.afue<80)notes.push({t:'flag',m:`⚠️ ${d.afue}% AFUE is below current minimum standards. Significant efficiency savings available.`});
+  if(d.seer&&d.seer<13)notes.push({t:'flag',m:`⚠️ ${d.seer} SEER is well below current standards. Major cooling savings from upgrade.`});
+  if(d.refrigerant&&d.refrigerant.includes('22'))notes.push({t:'red',m:`🚨 R-22 refrigerant — phased out. Repairs extremely expensive. Replacement is the only smart play.`});
+  if(d.confidence==='low')notes.push({t:'info',m:`ℹ️ Low confidence read — verify key specs manually.`});
+  document.getElementById('npNotes').innerHTML=notes.map(n=>`<div class="note ${n.t}">${n.m}</div>`).join('');
+  document.getElementById('npResult').style.display='block';
+}
+function npToAgeEff(){if(state.nameplate){if(state.nameplate.year)document.getElementById('aeYear').value=state.nameplate.year;showTab('ageeff');}}
+function npToGBB(){if(state.nameplate){if(state.nameplate.btu)document.getElementById('gbbBtu').value=state.nameplate.btu;if(state.nameplate.tons)document.getElementById('gbbTons').value=state.nameplate.tons;showTab('gbb');}}
+function npReset(){document.getElementById('previewImg').style.display='none';document.getElementById('npAnalyzeBtn').style.display='none';document.getElementById('npResult').style.display='none';document.getElementById('npFile').value='';npB64=null;state.nameplate=null;}
+
+// ── HEAT LOAD ──
+let hlData=null;
+async function hlLookup(){
+  const addr=document.getElementById('hlAddr').value.trim(); if(!addr)return;
+  setBusy('hlLookupBtn','hlSpin','hlLookupTxt',true,'Looking...');
+  try{
+    const r=await fetch(`https://api.rentcast.io/v1/properties?address=${encodeURIComponent(addr)}&limit=1`,{headers:{'X-Api-Key':RENTCAST,'Accept':'application/json'}});
+    const data=await r.json(); const p=Array.isArray(data)?data[0]:data;
+    const el=document.getElementById('hlLookupResult');
+    if(p&&(p.squareFootage||p.yearBuilt)){
+      hlData={sqft:p.squareFootage,yearBuilt:p.yearBuilt,stories:p.stories};
+      el.innerHTML=`<div class="banner green"><div class="banner-props">${p.squareFootage?`<div class="bp"><strong>${p.squareFootage.toLocaleString()}</strong><span>Sq Ft</span></div>`:''} ${p.yearBuilt?`<div class="bp"><strong>${p.yearBuilt}</strong><span>Year Built</span></div>`:''} ${p.stories?`<div class="bp"><strong>${p.stories}</strong><span>Stories</span></div>`:''} ${p.bedrooms?`<div class="bp"><strong>${p.bedrooms}</strong><span>Beds</span></div>`:''}</div><button class="use-btn" onclick="hlApply()">Use These ↓</button></div><div style="font-size:11px;color:var(--muted);margin-top:6px;">✅ Public property records via Rentcast · Verify sq footage on-site</div>`;
+    }else{el.innerHTML=`<div style="font-size:13px;color:var(--muted);padding:10px 0;">No record found — fill in manually below.</div>`;}
+  }catch(e){document.getElementById('hlLookupResult').innerHTML=`<div style="font-size:13px;color:var(--muted);padding:10px 0;">Lookup failed — fill in manually.</div>`;}
+  setBusy('hlLookupBtn','hlSpin','hlLookupTxt',false,'Look Up');
+}
+function hlApply(){if(!hlData)return;if(hlData.sqft)document.getElementById('hlSqft').value=hlData.sqft;if(hlData.yearBuilt)document.getElementById('hlYear').value=hlData.yearBuilt;if(hlData.stories){const s=document.getElementById('hlStories');for(let o of s.options)if(o.value===String(hlData.stories)){s.value=o.value;break;}}}
+
+function hlCalculate(){
+  const sqft=parseFloat(document.getElementById('hlSqft').value); if(!sqft||sqft<200){alert('Enter valid square footage.');return;}
+  const year=parseInt(document.getElementById('hlYear').value)||1985;
+  const stories=parseFloat(document.getElementById('hlStories').value);
+  const basement=document.getElementById('hlBasement').value;
+  const insul=document.getElementById('hlInsul').value;
+  const win=document.getElementById('hlWin').value;
+  const numWin=parseInt(document.getElementById('hlNumWin').value);
+  const air=document.getElementById('hlAir').value;
+  const ceil=document.getElementById('hlCeiling').value;
+  const sun=document.getElementById('hlSun').value;
+  const occ=parseInt(document.getElementById('hlOcc').value);
+
+  let base=40;
+  base+={poor:14,fair:6,good:0,excellent:-8}[insul]||0;
+  base+={single:8,double:0,triple:-5}[win]||0;
+  const wr=numWin/(sqft/150); if(wr>1.2)base+=4; else if(wr<0.7)base-=3;
+  base+={leaky:8,average:0,tight:-5}[air]||0;
+  if(ceil==='vaulted')base+=6; else if(ceil==='10')base+=3; else if(ceil==='9')base+=1;
+  if(year<1950)base+=8; else if(year<1970)base+=5; else if(year<1985)base+=3; else if(year>2010)base-=4; else if(year>2000)base-=2;
+  base+={none:5,unfinished:3,finished:0,walkout:4}[basement]||0;
+  base+={shaded:3,average:0,exposed:-2}[sun]||0;
+
+  const total=sqft*base;
+  const btuLow=Math.round(total*0.9/1000)*1000, btuHigh=Math.round(total*1.1/1000)*1000, mid=(btuLow+btuHigh)/2;
+  const furnSizes=[40000,60000,80000,100000,120000,140000];
+  let furnSize=furnSizes.find(s=>s>=mid)||furnSizes[furnSizes.length-1];
+  const furnAlt=furnSizes[furnSizes.indexOf(furnSize)+1]||furnSize;
+
+  let cBase=450;
+  if(sun==='exposed')cBase-=60; else if(sun==='shaded')cBase+=50;
+  if(win==='single')cBase-=40; else if(win==='triple')cBase+=30;
+  if(numWin>18)cBase-=30; else if(numWin<8)cBase+=20;
+  if(insul==='poor')cBase-=30; else if(insul==='excellent')cBase+=25;
+  if(ceil==='vaulted')cBase-=35; else if(ceil==='10')cBase-=15;
+  if(occ>=4)cBase-=20;
+  if(air==='leaky')cBase-=15; else if(air==='tight')cBase+=10;
+  if(stories>=2)cBase-=15;
+  if(basement==='finished')cBase+=20;
+  cBase=Math.max(350,Math.min(600,cBase));
+  const acSizes=[1.5,2,2.5,3,3.5,4,5];
+  const rawTons=sqft/cBase;
+  let acSize=acSizes.find(s=>s>=rawTons)||acSizes[acSizes.length-1];
+  const acAlt=acSizes[acSizes.indexOf(acSize)+1]||acSize;
+
+  let conf=75; if(!document.getElementById('hlYear').value)conf-=15; if(insul==='poor')conf-=5; if(air==='leaky')conf-=5; conf=Math.min(85,Math.max(45,conf));
+  const notes=[];
+  if(year<1960)notes.push({t:'flag',m:'⚠️ Pre-1960 home — assume minimal insulation and significant air leakage.'});
+  if(insul==='poor'&&air==='leaky')notes.push({t:'flag',m:'⚠️ Poor insulation + leaky envelope — major heat loss combo.'});
+  if(win==='single')notes.push({t:'flag',m:'⚠️ Single-pane windows are a significant heat loss source.'});
+  if(insul==='excellent'&&air==='tight')notes.push({t:'good',m:'✅ Well-sealed home — size toward lower end of range.'});
+  notes.push({t:'info',m:'ℹ️ MN design temp: -15°F to -20°F. Sized for worst-case cold day.'});
+
+  state.heatload={btu:mid,tons:acSize,sqft,year};
+  document.getElementById('hlBtuLow').textContent=btuLow.toLocaleString();
+  document.getElementById('hlBtuHigh').textContent=btuHigh.toLocaleString();
+  document.getElementById('hlFurnSize').innerHTML=`${Math.round(furnSize/1000)}k<small> BTU</small>`;
+  document.getElementById('hlFurnAlt').textContent=furnSize!==furnAlt?`or ${Math.round(furnAlt/1000)}k BTU`:'Recommended';
+  document.getElementById('hlAcSize').innerHTML=`${acSize}<small> ton</small>`;
+  document.getElementById('hlAcAlt').textContent=acSize!==acAlt?`or ${acAlt} ton`:'Recommended';
+  document.getElementById('hlConfPct').textContent=conf+'%';
+  document.getElementById('hlConfPct').style.color=conf>=70?'var(--green)':conf>=55?'var(--warn)':'var(--red)';
+  document.getElementById('hlNotes').innerHTML=notes.map(n=>`<div class="note ${n.t}">${n.m}</div>`).join('');
+  document.getElementById('hlResults').style.display='block';
+  document.getElementById('hlResults').scrollIntoView({behavior:'smooth',block:'start'});
+  setTimeout(()=>{document.getElementById('hlConfFill').style.width=conf+'%';},300);
+}
+function hlToGBB(){if(state.heatload){document.getElementById('gbbBtu').value=Math.round(state.heatload.btu);document.getElementById('gbbTons').value=state.heatload.tons;}showTab('gbb');}
+function hlReset(){document.getElementById('hlResults').style.display='none';document.getElementById('hlLookupResult').innerHTML='';document.getElementById('hlAddr').value='';document.getElementById('hlSqft').value='';document.getElementById('hlYear').value='';document.getElementById('hlConfFill').style.width='0';hlData=null;window.scrollTo({top:0,behavior:'smooth'});}
+
+// ── G/B/B ──
+function updateGBBFields(){
+  const s=document.getElementById('gbbService').value;
+  const showHVAC=s.startsWith('hvac');
+  document.getElementById('gbbBtuField').style.display=showHVAC?'flex':'none';
+  document.getElementById('gbbTonsField').style.display=(s==='hvac_full'||s==='hvac_ac'||s==='hvac_hp')?'flex':'none';
+}
+
+function setPriceMode(mode){
+  dpdMode=mode;
+  document.getElementById('dpdFullBtn').classList.toggle('on',mode==='full');
+  document.getElementById('dpdDpdBtn').classList.toggle('on',mode==='dpd');
+  if(state.gbbData)renderGBBCards(state.gbbData);
+}
+
+async function buildGBB(){
+  const service=document.getElementById('gbbService').value;
+  const age=document.getElementById('gbbAge').value;
+  const btu=document.getElementById('gbbBtu').value;
+  const tons=document.getElementById('gbbTons').value;
+  const concerns=document.getElementById('gbbConcerns').value;
+  setBusy('gbbBtn','gbbSpin','gbbBtnTxt',true,'Building...');
+
+  const sys=`You are a Genz-Ryan HVAC/plumbing/electrical sales assistant. Build 4-tier options (Good, Better, Best, Best+) using the 4 pillars: Comfort, Safety, Health, Efficiency.
+Return ONLY valid JSON:
+{"options":[{"tier":"Good|Better|Best|Best+","name":"product name","specs":"key specs","price":number,"dpd":number,"rebate":number,"pillars":["comfort"|"safety"|"health"|"efficiency"],"keyPoints":["point1","point2","point3"],"pillarTalkTrack":"one sentence connecting this option to the relevant pillars"}],"openerScript":"2-sentence Miner NEPQ opener for presenting all four options, anchoring Best+ first and referencing customer's stated concerns","dpdNote":"one sentence explaining DPD framing to tech"}
+Rules: realistic Twin Cities installed pricing 2025. dpd = price/1825 (5 years) rounded to nearest cent. Include relevant pillar tags per option. Best+ always gets comfort+efficiency minimum. Safety flagged where applicable. Health for air quality, water quality items. Anchor Best+ first in opener. Never apologize for price.`;
+
+  const prompt=`Service: ${service}. Home age: ${age}. BTU: ${btu||'n/a'}. Tons: ${tons||'n/a'}. Customer concerns: ${concerns||'none stated'}. Build 4 options tied to the 4 pillars.`;
+  try{
+    const raw=await claude(sys,[{role:'user',content:prompt}]);
+    const d=parseJSON(raw);
+    if(d&&d.options){state.gbbData=d;renderGBBCards(d);if(d.openerScript){const s=document.getElementById('gbbScript');s.style.display='block';s.innerHTML=`💬 <strong>Opener (NEPQ):</strong> ${d.openerScript}${d.dpdNote?`<br><br>💵 <strong>DPD Note:</strong> ${d.dpdNote}`:''}`;}document.getElementById('gbbResults').style.display='block';document.getElementById('gbbResults').scrollIntoView({behavior:'smooth',block:'start'});}
+    else{alert('Could not generate options — try again.');}
+  }catch(e){alert('Connection issue — try again.');}
+  setBusy('gbbBtn','gbbSpin','gbbBtnTxt',false,'⚡ BUILD OPTIONS');
+}
+
+function renderGBBCards(d){
+  const emoji={'Good':'✅','Better':'⭐','Best':'🏆','Best+':'💎'};
+  document.getElementById('gbbGrid').innerHTML=d.options.map(o=>`
+    <div class="gbb-card ${o.tier==='Best+'||o.tier==='Best'?'best':''}" onclick="this.classList.toggle('selected')">
+      ${o.tier==='Best+'?'<div class="gbb-badge">TOP PICK</div>':''}
+      <div class="gbb-tier">${emoji[o.tier]||''} ${o.tier}</div>
+      <div class="gbb-name">${o.name}</div>
+      <div class="gbb-spec">${o.specs}</div>
+      ${dpdMode==='dpd'?`<div class="gbb-price-dpd">$${o.dpd}<small>/day</small></div><div class="gbb-price-sub">$${o.price.toLocaleString()} total installed</div>`:`<div class="gbb-price-full">$${o.price.toLocaleString()}</div><div class="gbb-price-sub">~$${o.dpd}/day over 5 yrs</div>`}
+      ${o.rebate>0?`<div class="gbb-rebate">💰 $${o.rebate.toLocaleString()} rebate avail.</div>`:''}
+      <div class="gbb-pillars">${(o.pillars||[]).map(p=>`<span class="pillar-tag ${p}">${p}</span>`).join('')}</div>
+      <div style="margin-top:7px;font-size:11px;color:var(--muted);line-height:1.5;">${(o.keyPoints||[]).map(p=>`• ${p}`).join('<br>')}</div>
+      ${o.pillarTalkTrack?`<div style="margin-top:6px;font-size:11px;color:var(--purple);font-style:italic;">"${o.pillarTalkTrack}"</div>`:''}
+    </div>`).join('');
+}
+function gbbReset(){document.getElementById('gbbResults').style.display='none';state.gbbData=null;}
+
+// ── REBATES ──
+async function lookupRebates(){
+  const equip=document.getElementById('rbEquip').value;
+  const util=document.getElementById('rbUtil').value;
+  setBusy(null,'rbSpin','rbBtnTxt',true,'Searching...');
+  document.querySelector('#tab-rebates .btn-primary').disabled=true;
+  const sys=`You are a Minnesota HVAC/plumbing/electrical rebate expert for Genz-Ryan in Twin Cities MN.
+Return ONLY valid JSON:
+{"rebates":[{"name":string,"provider":string,"amount":number,"amountDisplay":string,"requirement":string,"detail":string,"urgency":string,"closerTip":string}],"total":number,"closerScript":string}
+Use current 2025 MN amounts. Include federal IRA 25C (up to $600 HVAC, up to $2000 heat pumps), 30C EV credit (30%). Be specific and realistic.`;
+  try{
+    const raw=await claude(sys,[{role:'user',content:`Rebates for: ${equip}, utility: ${util}, Twin Cities MN, 2025`}]);
+    const d=parseJSON(raw);
+    const el=document.getElementById('rbResults');
+    if(d&&d.rebates){
+      let html=d.total>0?`<div class="rebate-total" style="margin-top:14px;"><div><div style="font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:3px;">Total Available</div><div class="rt-amt">$${d.total.toLocaleString()}</div></div><div class="rt-note">Drop this number early — it changes the customer's math completely.</div></div>`:'';
+      html+=d.rebates.map(r=>`<div class="rebate-card"><div class="rebate-header"><div><div class="rebate-provider">${r.provider}</div><div class="rebate-name">${r.name}</div></div><div class="rebate-amount">${r.amountDisplay}</div></div><div class="rebate-detail">${r.detail}</div><div class="rebate-req">✓ Requires: ${r.requirement}</div><div class="rebate-req" style="color:var(--warn)">⏱ ${r.urgency}</div>${r.closerTip?`<div class="note info" style="margin-top:8px;">💬 ${r.closerTip}</div>`:''}</div>`).join('');
+      if(d.closerScript)html+=`<div class="card"><div class="card-hd"><div class="card-num">💬</div><div class="card-title">Closer Script</div></div><div class="note purple">${d.closerScript}</div></div>`;
+      el.innerHTML=html; el.style.display='block'; el.scrollIntoView({behavior:'smooth',block:'start'});
+    }else{el.innerHTML='<div class="note flag">Could not load rebates — try again.</div>';el.style.display='block';}
+  }catch(e){document.getElementById('rbResults').innerHTML='<div class="note flag">Connection issue — try again.</div>';document.getElementById('rbResults').style.display='block';}
+  document.querySelector('#tab-rebates .btn-primary').disabled=false;
+  document.getElementById('rbSpin').style.display='none';
+  document.getElementById('rbBtnTxt').textContent='💰 FIND REBATES';
+}
+
+// ── AGE & EFFICIENCY ──
+const avgLife={furnace:18,ac:15,heatpump:15,waterheater:12,boiler:25};
+function calcAgeEff(){
+  const type=document.getElementById('aeType').value;
+  const year=parseInt(document.getElementById('aeYear').value); if(!year){alert('Enter install year.');return;}
+  const currEff=document.getElementById('aeCurrEff').value;
+  const newEff=document.getElementById('aeNewEff').value;
+  const bill=parseFloat(document.getElementById('aeAnnualBill').value)||1800;
+  const age=2025-year, life=avgLife[type]||18, pct=Math.min(100,Math.round(age/life*100)), rem=Math.max(0,life-age);
+  const effMap={'60':60,'70':70,'80':80,'90':90,'96':96,'98':98,'10seer':10,'13seer':13,'16seer':16,'18seer':18,'20seer':20};
+  const curr=effMap[currEff]||80, newE=effMap[newEff]||96;
+  const savingsPct=curr<100&&newE>curr?((newE-curr)/curr)*100:0;
+  const annSave=Math.round(bill*(savingsPct/100));
+  const barColor=pct<60?'green':pct<85?'warn':'red';
+  const status=pct>=100?'🚨 PAST EXPECTED LIFE':pct>=85?'⚠️ REPLACEMENT ZONE':pct>=60?'⚡ APPROACHING END OF LIFE':'✅ MID-LIFE';
+  const talkTrack=age>=life
+    ?`"How long have you noticed it working harder than it used to?" ... <em>(pause — let them answer)</em><br><br>Then: "It sounds like this has been a concern for a while..." ... "What's been holding you back from addressing it?" ... <em>(silence)</em><br><br>Then: "If it did go down — on the coldest night of the year — what would that mean for your family?"`
+    :pct>=70
+    ?`"How long have you had your ${type}?" ... <em>(they answer)</em> ... "${age} years?" ... <em>(mirror — pause)</em><br><br>Label: "It sounds like you've been getting your money's worth out of it — and probably wondering when the right time is to think about this." ... <em>(that's right moment)</em><br><br>Then: "What would it mean to you to go from ${curr}% efficiency to ${newE}%? That's roughly $${annSave} back in your pocket every year."`
+    :`"It sounds like your system is still in decent shape..." ... "What would make you feel confident that you're getting the most out of it long-term?" ... <em>(listen)</em><br><br>Then present efficiency savings as a future conversation seed.`;
+  document.getElementById('aeAgeDisplay').innerHTML=`<div style="margin-bottom:14px;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><div><div style="font-family:var(--font-d);font-size:28px;font-weight:900;">${age} <span style="font-size:16px;color:var(--muted);font-weight:400;">years old</span></div><div style="font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;">Avg lifespan: ${life} yrs · ${rem>0?rem+' yrs remaining (est.)':'Past expected life'}</div></div><div style="font-family:var(--font-d);font-size:12px;font-weight:800;color:${barColor==='green'?'var(--green)':barColor==='warn'?'var(--warn)':'var(--red)'};">${status}</div></div><div class="life-bar-track"><div class="life-bar-fill ${barColor}" style="width:${pct}%;"></div></div></div><div class="grid2" style="margin-bottom:14px;"><div class="ec"><div class="ec-lbl">📅 Installed</div><div class="ec-size">${year}</div></div><div class="ec"><div class="ec-lbl">⚡ Current Eff.</div><div class="ec-size">${curr}${currEff.includes('seer')?'<small> SEER</small>':'<small>% AFUE</small>'}</div></div></div>`;
+  document.getElementById('aeSavingsAmt').textContent=`$${annSave.toLocaleString()}`;
+  const notes=[];
+  notes.push({t:'info',m:`ℹ️ $${(annSave*5).toLocaleString()} over 5 years · $${(annSave*10).toLocaleString()} over 10 years`});
+  if(age>=life)notes.push({t:'red',m:`🚨 Equipment is ${age-life} year(s) past average lifespan. Emergency breakdown risk is elevated.`});
+  if(annSave>300)notes.push({t:'good',m:`✅ Strong savings case — $${annSave}/year is a compelling conversation.`});
+  document.getElementById('aeNotes').innerHTML=notes.map(n=>`<div class="note ${n.t}">${n.m}</div>`).join('');
+  document.getElementById('aeTalkTrack').innerHTML=talkTrack;
+  document.getElementById('aeResults').style.display='block';
+  document.getElementById('aeResults').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function aeReset(){document.getElementById('aeResults').style.display='none';window.scrollTo({top:0,behavior:'smooth'});}
+
+// ── ROLEPLAY ──
+document.getElementById('rpScenario').addEventListener('change',function(){
+  document.getElementById('rpCustomField').style.display=this.value==='open'?'block':'none';
+});
+
+function setRPMode(mode){
+  state.rpMode=mode;
+  document.getElementById('rpModeHO').classList.toggle('active',mode==='homeowner');
+  document.getElementById('rpModeCoach').classList.toggle('active',mode==='coach');
+}
+
+const RP_SYS_HO=`You are a ROLEPLAY SALES TRAINER for Genz-Ryan, a Twin Cities MN home services company (HVAC, plumbing, electrical). You will PLAY THE HOMEOWNER in a realistic sales roleplay scenario.
+
+HOMEOWNER PERSONA RULES:
+- Be a real, skeptical Minnesota homeowner — not a pushover, not a villain
+- Have a realistic objection that you hold firm on until genuinely addressed
+- Respond naturally to good NEPQ questions and tactical empathy — soften when the tech earns it
+- If the tech pitches features without asking questions, get more resistant
+- If the tech uses silence well, fill it like a real homeowner would
+- After each response, add a brief [COACH NOTE: ...] on a new line evaluating what the tech just said using Miner + Voss criteria — score it GREAT / OK / MISS and explain why in one sentence
+- Keep homeowner responses SHORT (1-3 sentences) — real conversations
+
+4 PILLARS (reference in homeowner concerns when natural): Comfort, Safety, Health, Efficiency
+Dollar Per Day: if tech uses DPD framing correctly, react positively as a homeowner would`;
+
+const RP_SYS_COACH=`You are a SALES COACH for Genz-Ryan, a Twin Cities MN home services company (HVAC, plumbing, electrical). You coach using Jeremy Miner's NEPQ framework and Chris Voss tactical empathy.
+
+When a tech describes a scenario or what they said/did, provide:
+1. A SCORE (GREAT / OK / MISS) with one-sentence reason
+2. What SPECIFICALLY they did right or wrong (Miner/Voss lens)
+3. The EXACT words they should have used instead — word for word, ready to say
+4. Which of the 4 PILLARS (Comfort/Safety/Health/Efficiency) they should have tied to and how
+5. One follow-up question they should ask next
+
+Be direct, be specific, be a real coach — not a cheerleader. Short responses. Field techs are busy.`;
+
+async function startRoleplay(){
+  const service=document.getElementById('rpService').value;
+  const scenario=document.getElementById('rpScenario').value;
+  const custom=document.getElementById('rpCustom').value;
+  setBusy('rpStartBtn','rpSpin','rpStartTxt',true,'Setting up...');
+  state.rpHistory=[];
+  document.getElementById('rpChat').innerHTML='';
+  document.getElementById('rpScorecard').style.display='none';
+
+  let setupPrompt;
+  if(state.rpMode==='homeowner'){
+    setupPrompt=`Service line: ${service}. Scenario: ${scenario}${custom?'. Custom context: '+custom:''}. Start the roleplay — you are the homeowner. Set the scene in 1-2 sentences as if the tech just arrived or just finished diagnosing. Then wait for the tech to respond. Add [COACH NOTE: ...] after your first line.`;
+  } else {
+    setupPrompt=`Service line: ${service}. Scenario: ${scenario}${custom?'. Custom context: '+custom:''}. The tech will describe what happened or what they said. Prepare to coach them using NEPQ + Voss.`;
+  }
+
+  const sys=state.rpMode==='homeowner'?RP_SYS_HO:RP_SYS_COACH;
+  try{
+    const resp=await claude(sys,[{role:'user',content:setupPrompt}]);
+    state.rpHistory=[{role:'user',content:setupPrompt},{role:'assistant',content:resp}];
+    const title=state.rpMode==='homeowner'?`🏠 Homeowner Mode — ${service}`:`🎯 Coach Mode — ${service}`;
+    document.getElementById('rpSessionTitle').textContent=title;
+    addRPMsg('ai',resp);
+    document.getElementById('rpSession').style.display='block';
+    document.getElementById('rpSession').scrollIntoView({behavior:'smooth',block:'start'});
+  }catch(e){alert('Setup failed — try again.');}
+  setBusy('rpStartBtn','rpSpin','rpStartTxt',false,'🎭 START ROLEPLAY');
+}
+
+async function sendRP(){
+  const input=document.getElementById('rpInput').value.trim(); if(!input)return;
+  document.getElementById('rpInput').value='';
+  document.getElementById('rpSendBtn').disabled=true;
+  addRPMsg('user',input);
+  state.rpHistory.push({role:'user',content:input});
+  addRPMsg('typing','');
+  const sys=state.rpMode==='homeowner'?RP_SYS_HO:RP_SYS_COACH;
+  try{
+    const resp=await claude(sys,state.rpHistory);
+    state.rpHistory.push({role:'assistant',content:resp});
+    removeRPTyping();
+    addRPMsg('ai',resp);
+  }catch(e){removeRPTyping();addRPMsg('ai','Connection issue — try again.');}
+  document.getElementById('rpSendBtn').disabled=false;
+}
+
+function addRPMsg(role,text){
+  const chat=document.getElementById('rpChat');
+  if(role==='typing'){
+    const d=document.createElement('div');d.className='rp-msg ai';d.id='rpTyping';
+    d.innerHTML='<div class="rp-avatar ai">AI</div><div class="rp-bubble ai"><div class="typing-dots"><span></span><span></span><span></span></div></div>';
+    chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return;
+  }
+  const d=document.createElement('div');d.className=`rp-msg ${role==='ai'?'ai':'user'}`;
+  const av=document.createElement('div');av.className=`rp-avatar ${role==='ai'?'ai':'user'}`;av.textContent=role==='ai'?'AI':'ME';
+  const bub=document.createElement('div');bub.className=`rp-bubble ${role==='ai'?'ai':'user'}`;
+  // Parse coach notes
+  const formatted=text.replace(/\[COACH NOTE:\s*(GREAT|OK|MISS)([^\]]*)\]/gi,(m,score,note)=>{
+    const cls=score==='GREAT'?'great':score==='OK'?'ok':'miss';
+    return `<br><span class="rp-score ${cls}">📋 ${score}</span><span style="font-size:11px;color:var(--muted);"> ${note.trim()}</span>`;
+  }).replace(/\n/g,'<br>');
+  bub.innerHTML=formatted;
+  d.appendChild(av);d.appendChild(bub);chat.appendChild(d);chat.scrollTop=chat.scrollHeight;
+}
+function removeRPTyping(){const t=document.getElementById('rpTyping');if(t)t.remove();}
+
+async function endRoleplay(){
+  setBusy('rpStartBtn','rpSpin','rpStartTxt',true,'Scoring...');
+  const sys=`You are a sales coach scoring a Genz-Ryan roleplay session. Review the full conversation and provide a final scorecard. Return ONLY valid JSON:
+{"overallScore":"A|B|C|D","headline":"one punchy sentence on performance","strengths":["str1","str2"],"improvements":["imp1","imp2"],"bestMoment":"quote or describe the best thing the tech did","missedOpportunity":"the single biggest missed opportunity","keyTakeaway":"one sentence — the most important thing to practice next time","pillarUsage":"how well they tied to Comfort/Safety/Health/Efficiency"}`;
+  try{
+    const raw=await claude(sys,[...state.rpHistory,{role:'user',content:'Score this full roleplay session now.'}]);
+    const d=parseJSON(raw);
+    if(d){
+      const gradeColor={A:'var(--green)',B:'var(--blue)',C:'var(--warn)',D:'var(--red)'}[d.overallScore]||'var(--muted)';
+      document.getElementById('rpScorecardContent').innerHTML=`
+        <div style="text-align:center;padding:16px 0;border-bottom:1px solid var(--border);margin-bottom:14px;">
+          <div style="font-family:var(--font-d);font-size:64px;font-weight:900;color:${gradeColor};line-height:1;">${d.overallScore}</div>
+          <div style="font-size:14px;color:var(--muted);margin-top:4px;">${d.headline}</div>
+        </div>
+        <div class="grid2" style="margin-bottom:14px;">
+          <div><div class="divider" style="margin-top:0;">Strengths</div>${(d.strengths||[]).map(s=>`<div class="note good">✅ ${s}</div>`).join('')}</div>
+          <div><div class="divider" style="margin-top:0;">Improve</div>${(d.improvements||[]).map(s=>`<div class="note flag">🎯 ${s}</div>`).join('')}</div>
+        </div>
+        ${d.bestMoment?`<div class="note good">⭐ <strong>Best moment:</strong> ${d.bestMoment}</div>`:''}
+        ${d.missedOpportunity?`<div class="note red">❌ <strong>Biggest miss:</strong> ${d.missedOpportunity}</div>`:''}
+        ${d.pillarUsage?`<div class="note info">🏛️ <strong>4 Pillars:</strong> ${d.pillarUsage}</div>`:''}
+        <div class="note purple">💡 <strong>Key takeaway:</strong> ${d.keyTakeaway}</div>`;
+      document.getElementById('rpScorecard').style.display='block';
+      document.getElementById('rpScorecard').scrollIntoView({behavior:'smooth',block:'start'});
+      document.getElementById('rpSession').style.display='none';
+    }
+  }catch(e){alert('Scoring failed — try again.');}
+  setBusy('rpStartBtn','rpSpin','rpStartTxt',false,'🎭 START ROLEPLAY');
+}
+function rpReset(){document.getElementById('rpSession').style.display='none';document.getElementById('rpScorecard').style.display='none';state.rpHistory=[];window.scrollTo({top:0,behavior:'smooth'});}
+
+// ── AI COACH ──
+const COACH_SYS=`You are the Genz-Ryan Field AI Coach — built for Genz-Ryan's HVAC, plumbing, and electrical field teams in Twin Cities, MN. Founded 1950. BBB Torch Award winner. Tagline: "I Love Those Guys!" Values: "Know It. Live It. Breathe It. Be It."
+
+You coach using Jeremy Miner's NEPQ framework + Chris Voss tactical empathy. This is non-negotiable.
+
+NEPQ: Problem-aware questions. Curious downward tonality. Connection → Situation → Problem-awareness → Solution-awareness. Let the homeowner diagnose their own problem. Silence is a weapon. Never pitch before the problem is fully surfaced.
+
+VOSS: Label emotions first. Mirror (repeat last 2-3 words as question). Calibrated questions (What/How, never Why). Get to "That's right" not "Yes." Accusation audit before objections arise.
+
+4 PILLARS — always tie options and talk tracks to these:
+- COMFORT 🌡️ — system performance, temperature consistency, humidity, quiet operation
+- SAFETY 🛡️ — carbon monoxide, electrical hazards, water contamination, equipment failure risk
+- HEALTH 🌿 — air quality, filtration, water quality, allergens, bacteria
+- EFFICIENCY ⚡ — energy bills, equipment age, operating cost, ROI on upgrade
+
+DOLLAR PER DAY (DPD): Always show full price AND break it down to daily cost (price ÷ 1825 for 5-year frame). Example: "$9,200 system = $5.03 a day — less than a coffee." Never hide the full price. DPD makes it real, not deceptive.
+
+ALL THREE TRADES:
+- HVAC: furnace, AC, heat pump, mini split, IAQ, duct work
+- Plumbing: water heater, drain/sewer, water quality, softeners, pressure
+- Electrical: panel upgrades, EV chargers, wiring, surge protection, generators
+
+SCRIPTS: Always write word-for-word, ready to say out loud. Show tonality cues like (curious tone) or (downward, not a question) or (silence — don't fill this).
+
+Responses: tight and practical. These techs are standing in someone's home. End with one sharp confidence line.`;
+
+function coachQuick(text){document.getElementById('coachInput').value=text;sendCoach();}
+
+async function sendCoach(){
+  const input=document.getElementById('coachInput').value.trim(); if(!input)return;
+  document.getElementById('coachInput').value='';
+  document.getElementById('coachSendBtn').disabled=true;
+  addCoachMsg('user',input);
+  state.coachHistory.push({role:'user',content:input});
+  addCoachTyping();
+  try{
+    const resp=await claude(COACH_SYS,state.coachHistory);
+    state.coachHistory.push({role:'assistant',content:resp});
+    removeCoachTyping();
+    addCoachMsg('ai',resp);
+  }catch(e){removeCoachTyping();addCoachMsg('ai','Connection issue — check your signal and try again. 💪');}
+  document.getElementById('coachSendBtn').disabled=false;
+}
+
+function addCoachMsg(role,text){
+  const chat=document.getElementById('coachChat');
+  const d=document.createElement('div');d.className=`chat-msg ${role}`;
+  const av=document.createElement('div');av.className=`chat-av ${role}`;av.textContent=role==='ai'?'GR':'ME';
+  const bub=document.createElement('div');bub.className=`chat-bubble ${role}`;
+  bub.innerHTML=text.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/\*(.*?)\*/g,'<em>$1</em>').replace(/\n\n/g,'</p><p>').replace(/\n/g,'<br>').replace(/^(.+)/,'<p>$1</p>');
+  d.appendChild(av);d.appendChild(bub);chat.appendChild(d);chat.scrollTop=chat.scrollHeight;
+}
+function addCoachTyping(){
+  const chat=document.getElementById('coachChat');
+  const d=document.createElement('div');d.className='chat-msg ai';d.id='coachTyping';
+  d.innerHTML='<div class="chat-av ai">GR</div><div class="chat-bubble ai"><div class="typing-dots"><span></span><span></span><span></span></div></div>';
+  chat.appendChild(d);chat.scrollTop=chat.scrollHeight;
+}
+function removeCoachTyping(){const t=document.getElementById('coachTyping');if(t)t.remove();}
+
+// ── UTILS ──
+function setBusy(btnId,spinId,txtId,busy,loadingTxt){
+  if(spinId)document.getElementById(spinId).style.display=busy?'block':'none';
+  if(txtId&&loadingTxt)document.getElementById(txtId).textContent=busy?loadingTxt:document.getElementById(txtId).dataset.orig||(busy?loadingTxt:'Done');
+  if(btnId)document.getElementById(btnId).disabled=busy;
+}
+
+// Store original button texts
+document.querySelectorAll('[id$="BtnTxt"],[id$="Txt"]').forEach(el=>{el.dataset.orig=el.textContent});
+</script>
+</body>
+</html>
